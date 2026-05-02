@@ -1,6 +1,9 @@
 # 构建目录
 build/
 
+# 打包输出
+dist/
+
 # Qt 生成文件
 *.pro.user
 *.qbs.user
