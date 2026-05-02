@@ -56,10 +56,10 @@ collect_libs() {
 COPIED_LIBS=()
 copy_lib_with_deps() {
     local lib="$1"
-    # 跳过系统基础库（目标机器一定有）
+    # 只跳过 libc 和动态链接器本身（与内核 ABI 强绑定，不可替换）
     local basename
     basename=$(basename "$lib")
-    [[ "$basename" =~ ^(libc\.so|libpthread\.so|libm\.so|libdl\.so|librt\.so|libgcc_s\.so|ld-linux) ]] && return
+    [[ "$basename" =~ ^(libc\.so|ld-linux) ]] && return
     # 避免重复拷贝
     for already in "${COPIED_LIBS[@]}"; do
         [[ "$already" == "$lib" ]] && return
