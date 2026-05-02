@@ -1,0 +1,54 @@
+{
+  "gpio_signal_mode": 1,
+  "gpio_platform": "rpi5",
+  "gpio_backend": "auto",
+  "channels": [
+    {
+      "id": "A",
+      "enabled": true,
+      "gpio_ctrl":  17,
+      "gpio_stat1": 27,
+      "gpio_stat2": 22,
+      "gpio_stat3": 23
+    },
+    {
+      "id": "B",
+      "enabled": true,
+      "gpio_ctrl":  24,
+      "gpio_stat1": 25,
+      "gpio_stat2": 5,
+      "gpio_stat3": 6
+    },
+    {
+      "id": "C",
+      "enabled": false,
+      "gpio_ctrl":  12,
+      "gpio_stat1": 16,
+      "gpio_stat2": 20,
+      "gpio_stat3": 21
+    },
+    {
+      "id": "D",
+      "enabled": false,
+      "gpio_ctrl":  26,
+      "gpio_stat1": 19,
+      "gpio_stat2": 13,
+      "gpio_stat3": 6
+    }
+  ],
+  "serial_mode": {
+    "enabled": false,
+    "port": "/dev/ttyUSB0",
+    "baud": 115200
+  },
+  "custom_data": {
+    "enabled": false,
+    "format": "SN{YYYYMMDD}{seq:06d}",
+    "start_seq": 1
+  },
+  "mes": {
+    "enabled": false,
+    "url": "http://mes-server/api/burn",
+    "timeout_ms": 3000
+  }
+}

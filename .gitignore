@@ -1,0 +1,25 @@
+# 构建目录
+build/
+
+# Qt 生成文件
+*.pro.user
+*.qbs.user
+moc_*.cpp
+ui_*.h
+qrc_*.cpp
+
+# 编译产物
+*.o
+*.a
+*.so
+*.out
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store

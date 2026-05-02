@@ -1,0 +1,221 @@
+/* ═══════════════════════════════════════════════════════════
+   P400 烧录机台控制 — 工业暗色主题
+   ═══════════════════════════════════════════════════════════ */
+
+QMainWindow, QDialog, QWidget {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+}
+
+/* ── 工具栏 ─────────────────────────────────────────────── */
+QToolBar {
+    background-color: #181825;
+    border-bottom: 1px solid #313244;
+    spacing: 4px;
+    padding: 4px 8px;
+}
+QToolBar QToolButton {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+QToolBar QToolButton:hover  { background-color: #45475a; }
+QToolBar QToolButton:pressed{ background-color: #585b70; }
+
+QToolBar#mainToolBar QToolButton[objectName="actBurnAll"] {
+    background-color: #1e6e1e;
+    border-color: #40a040;
+    color: #a6e3a1;
+    font-weight: bold;
+}
+QToolBar#mainToolBar QToolButton[objectName="actBurnAll"]:hover {
+    background-color: #2a8a2a;
+}
+
+/* ── 通道卡片 ────────────────────────────────────────────── */
+QScrollArea#channelScrollArea {
+    background-color: #181825;
+    border: 1px solid #313244;
+    border-radius: 6px;
+}
+QWidget#channelContainer {
+    background-color: transparent;
+}
+QFrame#channelFrame {
+    background-color: #24273a;
+    border: 2px solid #45475a;
+    border-radius: 8px;
+    min-width: 155px;
+    max-width: 200px;
+}
+QFrame#channelFrame[stateClass="idle"]    { border-color: #45475a; }
+QFrame#channelFrame[stateClass="burning"] { border-color: #fab387; }
+QFrame#channelFrame[stateClass="pass"]    { border-color: #a6e3a1; background-color: #1e2e1e; }
+QFrame#channelFrame[stateClass="fail"]    { border-color: #f38ba8; background-color: #2e1e1e; }
+QFrame#channelFrame[stateClass="error"]   { border-color: #f9e2af; background-color: #2e2a1e; }
+
+QLabel#channelTitle {
+    font-size: 18px;
+    font-weight: bold;
+    color: #89dceb;
+}
+QLabel#channelState {
+    font-size: 15px;
+    font-weight: bold;
+    padding: 4px 0;
+}
+QLabel#channelState[stateClass="idle"]    { color: #a6adc8; }
+QLabel#channelState[stateClass="burning"] { color: #fab387; }
+QLabel#channelState[stateClass="pass"]    { color: #a6e3a1; }
+QLabel#channelState[stateClass="fail"]    { color: #f38ba8; }
+QLabel#channelState[stateClass="error"]   { color: #f9e2af; }
+
+QLabel#channelCount { color: #a6adc8; font-size: 11px; }
+QLabel#channelData  { color: #89b4fa; font-size: 10px; }
+
+/* ── 进度条 ──────────────────────────────────────────────── */
+QProgressBar {
+    background-color: #313244;
+    border-radius: 4px;
+}
+QProgressBar::chunk {
+    background-color: #fab387;
+    border-radius: 4px;
+}
+
+/* ── 按钮 ────────────────────────────────────────────────── */
+QPushButton {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    padding: 4px 10px;
+}
+QPushButton:hover   { background-color: #45475a; }
+QPushButton:pressed { background-color: #585b70; }
+QPushButton:disabled{ color: #585b70; }
+
+QPushButton#btnBurn {
+    background-color: #1a4d1a;
+    border-color: #40a040;
+    color: #a6e3a1;
+}
+QPushButton#btnBurn:hover   { background-color: #236023; }
+QPushButton#btnBurn:disabled{ background-color: #1a1a1a; color: #555; }
+
+QPushButton#btnReset {
+    background-color: #3a2020;
+    border-color: #804040;
+    color: #f38ba8;
+}
+
+/* ── 日志面板 ────────────────────────────────────────────── */
+QWidget#LogPanel {
+    background-color: #181825;
+    border: 1px solid #313244;
+    border-radius: 6px;
+}
+QLabel#logTitle { font-weight: bold; color: #89b4fa; }
+QTextEdit#logTextEdit {
+    background-color: #11111b;
+    color: #cdd6f4;
+    border: none;
+    font-family: "Monospace", "Consolas";
+    font-size: 12px;
+}
+
+/* ── 状态栏 ──────────────────────────────────────────────── */
+QStatusBar {
+    background-color: #181825;
+    border-top: 1px solid #313244;
+    color: #a6adc8;
+    font-size: 12px;
+}
+
+/* ── 对话框 & 控件 ───────────────────────────────────────── */
+QGroupBox {
+    border: 1px solid #45475a;
+    border-radius: 5px;
+    margin-top: 8px;
+    padding-top: 8px;
+    color: #89b4fa;
+    font-weight: bold;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+QTabWidget::pane  { border: 1px solid #45475a; border-radius: 4px; }
+QTabBar::tab {
+    background-color: #313244;
+    color: #a6adc8;
+    border: 1px solid #45475a;
+    border-bottom: none;
+    padding: 5px 14px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+QTabBar::tab:selected { background-color: #45475a; color: #cdd6f4; }
+
+QLineEdit, QSpinBox, QComboBox, QDateTimeEdit {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    padding: 3px 6px;
+}
+QLineEdit:focus, QSpinBox:focus, QComboBox:focus {
+    border-color: #89b4fa;
+}
+QComboBox::drop-down { border: none; }
+QComboBox QAbstractItemView {
+    background-color: #313244;
+    color: #cdd6f4;
+    selection-background-color: #45475a;
+}
+
+QCheckBox { spacing: 6px; }
+QCheckBox::indicator {
+    width: 16px; height: 16px;
+    border: 1px solid #45475a;
+    border-radius: 3px;
+    background-color: #313244;
+}
+QCheckBox::indicator:checked {
+    background-color: #89b4fa;
+    border-color: #89b4fa;
+}
+
+QTableWidget {
+    background-color: #1e1e2e;
+    alternate-background-color: #24273a;
+    gridline-color: #313244;
+    color: #cdd6f4;
+    selection-background-color: #45475a;
+}
+QHeaderView::section {
+    background-color: #313244;
+    color: #89b4fa;
+    padding: 4px;
+    border: 1px solid #45475a;
+}
+
+QScrollBar:vertical {
+    background: #1e1e2e;
+    width: 10px;
+}
+QScrollBar::handle:vertical {
+    background: #45475a;
+    border-radius: 5px;
+    min-height: 20px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+
+QLabel#hintLabel { color: #6c7086; font-size: 11px; }
+QLabel#statLabel { font-size: 14px; font-weight: bold; padding: 8px; }
